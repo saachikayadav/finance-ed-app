@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial & Education Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="min-h-screen flex flex-col items-center py-10 px-4">
+        <!-- Main container -->
+        <div class="container mx-auto p-6 lg:p-10 bg-white rounded-3xl shadow-2xl flex flex-col gap-10">
+
+            <!-- Header Section -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                    Financial & Education Planner
+                </h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    A tool to help you visualize your financial future and explore education pathways.
+                </p>
+            </div>
+
+            <!-- Financial Planner Section (Savings) -->
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-10">
+                <div class="flex-1 bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-inner">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">
+                        Future Savings Calculator
+                    </h2>
+                    <p class="text-gray-500 mb-6">See how your money can grow over time.</p>
+
+                    <form id="savings-form" class="space-y-6">
+                        <div>
+                            <label for="initial-balance" class="block text-sm font-medium text-gray-700">Initial Balance ($)</label>
+                            <input type="number" id="initial-balance" value="1000" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="monthly-contribution" class="block text-sm font-medium text-gray-700">Monthly Contribution ($)</label>
+                            <input type="number" id="monthly-contribution" value="100" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="annual-interest-rate" class="block text-sm font-medium text-gray-700">Annual Interest Rate (%)</label>
+                            <input type="number" id="annual-interest-rate" value="5" step="0.1" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="years" class="block text-sm font-medium text-gray-700">Years to Grow</label>
+                            <input type="number" id="years" value="10" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Calculate Growth
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Financial Chart and Results -->
+                <div class="flex-1 bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-inner flex flex-col justify-center">
+                    <div id="savings-results" class="mb-6 text-center text-lg font-medium text-gray-800">
+                        <!-- Savings results will be displayed here -->
+                    </div>
+                    <div id="savings-chart-container" class="w-full aspect-video">
+                        <!-- D3 chart will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debt Payoff Section -->
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 mt-10">
+                <div class="flex-1 bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-inner">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">
+                        Debt Payoff Calculator
+                    </h2>
+                    <p class="text-gray-500 mb-6">See how quickly you can become debt-free.</p>
+
+                    <form id="debt-form" class="space-y-6">
+                        <div>
+                            <label for="initial-debt" class="block text-sm font-medium text-gray-700">Initial Debt ($)</label>
+                            <input type="number" id="initial-debt" value="20000" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="debt-annual-rate" class="block text-sm font-medium text-gray-700">Annual Interest Rate (%)</label>
+                            <input type="number" id="debt-annual-rate" value="15" step="0.1" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="monthly-payment" class="block text-sm font-medium text-gray-700">Monthly Payment ($)</label>
+                            <input type="number" id="monthly-payment" value="250" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="extra-payment" class="block text-sm font-medium text-gray-700">Extra Monthly Payment ($)</label>
+                            <input type="number" id="extra-payment" value="50" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Calculate Payoff
+                        </button>
+                    </form>
+                </div>
+
+                <div class="flex-1 bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-inner flex flex-col justify-center">
+                    <div id="debt-results" class="mb-6 text-center text-lg font-medium text-gray-800">
+                        <!-- Debt results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Expense Insights Section -->
+            <div class="flex-1 bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-inner mt-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center">
+                    AI Expense Insights
+                </h2>
+                <div id="ai-insight-box" class="min-h-[100px] flex items-center justify-center p-4 bg-white rounded-xl text-center text-gray-600 italic shadow-md">
+                    Click the button below to get an insight into your spending habits!
+                </div>
+                <button id="get-insight-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 mt-6">
+                    Get Your Insight
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- D3.js and Custom Script -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
